@@ -3538,7 +3538,7 @@ end)
 --         DAMAGE NOTIFICATIONS          --
 -------------------------------------------
 
-windower.register_event('action', function(act)
+windower.raw_register_event('action', function(act)
 	--Weapon Skills and Skillchains:
 	if NotiDamage == 'On' and act.category == 3 and act.actor_id == player.id then
 		--Weapon Skill misses:

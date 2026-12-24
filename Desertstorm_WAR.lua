@@ -135,14 +135,14 @@ function init_gear_sets()
     }
     local tp_set = {
         ammo = inv.coiste_bodhar,
-        head = inv.flama_head,
+        head = inv.hjarrandi_helm,
         body = inv.boii_body,
         hands = inv.tatenashi_hands,
         legs = inv.pummler_legs,
         feet = inv.pummler_feet,
         neck = inv.ainia_collar,
         waist = inv.sailfi_belt,
-        left_ear = inv.schere_earring,
+        left_ear = inv.alabaster_earring,
         right_ear = inv.boii_earring,
         left_ring = inv.niqmaddu_ring,
         right_ring = inv.chirich_ring,

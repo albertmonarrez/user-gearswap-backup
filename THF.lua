@@ -575,6 +575,15 @@ end
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------
 
+-- Magian trials that count weapon skills used: the mob should live through as many as it can. The rest keep the
+-- full hit - 1907 counts weapon skill kills, 2305 weapon skills dealing 400+.
+local WEAK_WS_TRIALS = S { 1133, 1134, 1135, 1136 }
+local function weak_ws()
+    local equipment = windower.ffxi.get_items().equipment
+    local ok, data = pcall(gearswap.extdata.decode, windower.ffxi.get_items(equipment.main_bag, equipment.main))
+    return ok and WEAK_WS_TRIALS:contains(data.trial_number)
+end
+
 -- Run after the general precast() is done.
 function job_post_precast(spell, action, spellMap, eventArgs)
     if spell.english == 'Aeolian Edge' and state.TreasureMode.value ~= 'None' then
@@ -583,6 +592,9 @@ function job_post_precast(spell, action, spellMap, eventArgs)
         if state.TreasureMode.value == 'SATA' or state.TreasureMode.value == 'Fulltime' then
             equip(sets.TreasureHunter)
         end
+    end
+    if spell.type == 'WeaponSkill' and weak_ws() then
+        equip(sets.engaged)
     end
 end
 
@@ -667,6 +679,18 @@ function customize_melee_set(meleeSet)
     end
 
     return meleeSet
+end
+
+-- //gs c magian <weapon name>: that weapon in the main hand, for a Trial of the Magians, with the 1-damage
+-- Ethereal Dagger off-hand so the trial weapon lands the hits. Equipped together, the off-hand didn't stick.
+function job_self_command(cmdParams, eventArgs)
+    if cmdParams[1] == 'magian' then
+        local weapon = table.concat(cmdParams, ' ', 2)
+        equip({ main = weapon })
+        send_command('wait 1; input /equip sub "Ethereal Dagger"')
+        add_to_chat(122, 'Magian weapon: ' .. weapon)
+        eventArgs.handled = true
+    end
 end
 
 -- Called by the 'update' self-command.

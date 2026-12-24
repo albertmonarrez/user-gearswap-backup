@@ -8,7 +8,8 @@ return {
     Kaja_Rod             = "Kaja Rod",
     Tokko_Sword          = "Tokko Sword",
     Malignance_Pole      = "Malignance Pole",
-    Bunzi_Rod            = "Bunzi's Rod",
+    Bunzi_Rod            = { name = "Bunzi's Rod", augments = { 'Path: A', } },
+    Fusetto              = { name = "Fusetto +2", augments = { 'TP Bonus +1000', } },
     Daybreak             = "Daybreak",
     Malignance_Sword     = "Malignance Sword",
     Extinction           = "Extinction",
@@ -18,6 +19,9 @@ return {
     Colibri_Scythe       = "Colibri Scythe",
     Marin_Staff          = "Marin Staff",
     Habile_Mazrak        = "Habile Mazrak",
+    Goujian              = "Goujian",
+    Ethereal_Tachi       = "Ethereal Tachi",
+    Levin                = "Levin",
 
     -- Range / Ammo
     Filiae_Bell          = "Filiae Bell",
@@ -61,14 +65,14 @@ return {
     Idris                = "Idris",
     Deacon_Saber         = "Deacon Saber",
     Reikiko              = "Reikiko",
-    Machaera             = "Machaera",
+    Machaera             = { name = "Machaera +2", augments = { 'TP Bonus +1000', } },
     Alber_Strap          = "Alber Strap",
     Gada                 = "Gada",
 
     -- Head
     Abyssal_Mask         = "Abyssal Mask",
     Merl_Hood_FC         = { name = "Merlinic Hood", augments = { '"Fast Cast"+5', 'INT+5', 'Mag. Acc.+7', '"Mag.Atk.Bns."+4', } },
-    Bagua_Galero         = { name = "Bagua Galero", augments = { 'Enhances "Primeval Zeal" effect', } },
+    Bagua_Galero         = { name = "Bagua Galero +3", augments = { 'Enhances "Primeval Zeal" effect', } },
     Geomancy_Galero      = "Geo. Galero +2",
     Azimuth_Hood         = "Azimuth Hood +2",
     Jhakri_Coronal       = "Jhakri Coronal +2",
@@ -87,7 +91,7 @@ return {
     Manibozho_Beret      = "Manibozho Beret",
     Malignance_Chapeau   = "Malignance Chapeau",
     Adorned_Helm         = "Adorned Helm",
-    Nyame_Helm           = "Nyame Helm",
+    Nyame_Helm           = { name = "Nyame Helm", augments = { 'Path: B', } },
 
     -- Neck
     Bagua_Charm          = { name = "Bagua Charm +2", augments = { 'Path: A', } },
@@ -138,12 +142,13 @@ return {
     Sherida_Earring      = "Sherida Earring",
     Novia_Earring        = "Novia Earring",
     Digni_Earring        = "Digni. Earring",
+    Macu_Earring         = { name = "Macu. Earring +1", augments = { 'System: 1 ID: 1676 Val: 0', 'Accuracy+11', 'Mag. Acc.+11', '"Store TP"+3', } },
 
     -- Body
     Merl_Jubbah_FC       = { name = "Merlinic Jubbah", augments = { '"Mag.Atk.Bns."+15', '"Fast Cast"+5', 'CHR+5', } },
     Bagua_Tunic          = { name = "Bagua Tunic", augments = { 'Enhances "Bolster" effect', } },
     Vanya_Robe           = { name = "Vanya Robe", augments = { 'MP+50', '"Cure" potency +7%', 'Enmity-6', } },
-    Geomancy_Tunic       = "Geomancy Tunic +2",
+    Geomancy_Tunic       = "Geomancy Tunic +4",
     Jhakri_Robe          = "Jhakri Robe +2",
     Ayanmo_Corazza       = "Ayanmo Corazza +2",
     Odyss_Chestplate     = "Odyss. Chestplate",
@@ -160,6 +165,7 @@ return {
     Hjarrandi_Breast     = "Hjarrandi Breast.",
     Egbesu_Frock         = "Egbesu Frock",
     Ruwa_Breastplate     = "Ruwa Breastplate",
+    Slate_Frock          = "Slate Frock",
     Leth_Sayon           = "Lethargy Sayon",
     Vitiation_Tabard     = { name = "Viti. Tabard +2", augments = { 'Enhances "Chainspell" effect', } },
     Abyss_Cuirass        = "Abyss Cuirass",
@@ -167,6 +173,7 @@ return {
     Botulus_Suit         = "Botulus Suit",
     Merl_Jubbah          = "Merlinic Jubbah",
     Nyame_Mail           = "Nyame Mail",
+    Zendik_Robe          = "Zendik Robe",
     Vedic_Coat           = "Vedic Coat",
     Kubira_Meikogai      = "Kubira Meikogai",
 
@@ -186,15 +193,14 @@ return {
     Councilor_Cuffs      = "Councilor's Cuffs",
     Bards_Cuffs          = "Bard's Cuffs",
     Umuthi_Gloves        = "Umuthi Gloves",
-    Duelists_Gloves      = "Duelist's Gloves",
     Agwus_Gages          = "Agwu's Gages",
     Atro_Gloves          = "Atro. Gloves +4",
     Malignance_Gloves    = "Malignance Gloves",
     Bunzi_Gloves         = "Bunzi's Gloves",
     Estq_Ganthrt         = "Estq. Ganthrt. +1",
-    Viti_Gloves          = { name = "Viti. Gloves +1", augments = { 'Enhancing Magic duration', } },
+    Viti_Gloves          = { name = "Viti. Gloves +4", augments = { 'Enhancing Magic duration', } },
     Leth_Gantherots      = "Leth. Ganth. +2",
-    Nyame_Gauntlets      = "Nyame Gauntlets",
+    Nyame_Gauntlets      = { name = "Nyame Gauntlets", augments = { 'Path: B', } },
 
     -- Rings
     Dim_Ring_Dem         = "Dim. Ring (Dem)",
@@ -221,11 +227,13 @@ return {
     Metamor_Ring         = { name = "Metamor. Ring +1", augments = { 'Path: A', } },
     Fortified_Ring       = "Fortified Ring",
     Begrudging_Ring      = "Begrudging Ring",
+    Caliber_Ring         = "Caliber Ring",
+    Evanescence_Ring     = "Evanescence Ring",
 
     -- Back
     Nantosuelta_Cape_FC  = { name = "Nantosuelta's Cape", augments = { '"Fast Cast"+10', } },
     Nantosuelta_Cape_Pet = { name = "Nantosuelta's Cape", augments = { 'HP+30', 'Eva.+10 /Mag. Eva.+10', 'Mag. Evasion+10', 'Pet: "Regen"+10', 'Pet: "Regen"+5', } },
-    Nantosuelta_Cape_MAB = { name = "Nantosuelta's Cape", augments = { 'INT+20', 'Mag. Acc+20 /Mag. Dmg.+20', '"Mag.Atk.Bns."+10', } },
+    Nantosuelta_Cape_MAB = { name = "Nantosuelta's Cape", augments = { 'INT+20', 'Mag. Acc+20 /Mag. Dmg.+20', 'INT+10', '"Mag.Atk.Bns."+10', } },
     Nantosuelta_Cape     = "Nantosuelta's Cape",
     Nexus_Cape           = "Nexus Cape",
     Alabaster_Mantle     = "Alabaster Mantle",
@@ -246,6 +254,8 @@ return {
     Chaac_Belt           = "Chaac Belt",
     Fucho_no_Obi         = "Fucho-no-Obi",
     Zorans_Belt          = "Zoran's Belt",
+    Aqua_Belt            = "Aqua Belt",
+    Siegel_Sash          = "Siegel Sash",
 
     -- Legs
     Bagua_Pants          = { name = "Bagua Pants +4", augments = { 'Enhances "Mending Halation" effect', } },
@@ -292,5 +302,6 @@ return {
     Abyss_Sollerets      = "Abyss Sollerets",
     Atro_Boots           = "Atro. Boots +4",
     Intrep_Sabots        = { name = "Intrep. Sabots", augments = { 'Path: A', } },
-    Nyame_Sollerets      = "Nyame Sollerets",
+    Nyame_Sollerets      = { name = "Nyame Sollerets", augments = { 'Path: B', } },
+    Agwus_Pigaches       = "Agwu's Pigaches",
 }

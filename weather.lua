@@ -121,4 +121,42 @@ function weather_detection.debug_day()
         day_id, day_name, day_element and tostring(day_element) or "Unknown")
 end
 
+-- SCH storms run in element id order, Fire (0) to Dark (7): Firestorm..Voidstorm are buffs 178-185, the
+-- II versions 589-596. Both share English names, so buffactive can't tell them apart.
+local STORM_FIRST_ID, STORM_II_FIRST_ID = 178, 589
+
+---The weather on the player: a SCH storm on them (I single, II double), else the zone's.
+---@return number|nil element_id
+---@return number intensity 0 none, 1 single, 2 double
+function weather_detection.get_player_weather()
+    for _, buff_id in ipairs(windower.ffxi.get_player().buffs) do
+        if buff_id >= STORM_II_FIRST_ID and buff_id < STORM_II_FIRST_ID + 8 then return buff_id - STORM_II_FIRST_ID, 2 end
+        if buff_id >= STORM_FIRST_ID and buff_id < STORM_FIRST_ID + 8 then return buff_id - STORM_FIRST_ID, 1 end
+    end
+    return weather_detection.get_weather_element(), weather_detection.get_weather_intensity()
+end
+
+---The day and weather bonus for an element, which Hachirin-no-Obi always grants: +10% for the matching
+---day or single weather, +25% for double weather, the same taken off for the opposing element. Caps at 40%.
+---@param element_id number
+---@return number bonus e.g. 0.35
+function weather_detection.day_weather_bonus(element_id)
+    local opposed = elements.weak_to[element_id]
+    local bonus = 0
+    local weather_element, intensity = weather_detection.get_player_weather()
+    local weather_bonus = intensity == 2 and 0.25 or 0.1
+    if weather_element == element_id then
+        bonus = bonus + weather_bonus
+    elseif weather_element == opposed then
+        bonus = bonus - weather_bonus
+    end
+    local day_element = weather_detection.get_day_element()
+    if day_element == element_id then
+        bonus = bonus + 0.1
+    elseif day_element == opposed then
+        bonus = bonus - 0.1
+    end
+    return math.min(bonus, 0.4)
+end
+
 return weather_detection

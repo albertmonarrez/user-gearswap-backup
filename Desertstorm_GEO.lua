@@ -1,4 +1,5 @@
 local inv = require('inventory')
+local auto_burst = require('AutoBurst')
 -------------------------------------------
 -- Keys Gearswap lua file for Geomancer  --
 -------------------------------------------
@@ -2197,7 +2198,7 @@ function midcast(spell)
 	elseif spell.skill == 'Enhancing Magic' then
 		equip(sets.enhancing)
 	elseif spell.skill == 'Elemental Magic' and not (spell.english == 'Fire' or spell.english == 'Blizzard' or spell.english == 'Aero' or spell.english == 'Stone' or spell.english == 'Thunder' or spell.english == 'Water') then
-		local magic_burst = Mode == 'Burst' and sets.magic_burst or nil
+		local magic_burst = (Mode == 'Burst' or auto_burst.window_open(spell)) and sets.magic_burst or nil
 		local hachirin_no_obi = useHachirinNoObi(spell.element) and sets.hachirin_no_obi or nil
 		equip(set_combine(sets.elemental, magic_burst, hachirin_no_obi))
 	elseif spell.skill == 'Enfeebling Magic' then
@@ -3562,7 +3563,7 @@ end)
 --         DAMAGE NOTIFICATIONS          --
 -------------------------------------------
 
-windower.register_event('action', function(act)
+windower.raw_register_event('action', function(act)
 	if notifications.Damage then
 		--Weapon Skills and Skillchains:
 		if act.category == 3 and act.actor_id == player.id then

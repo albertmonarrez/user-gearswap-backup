@@ -277,6 +277,7 @@ function add_to_chat(num, str) end
 ---@field skill string|nil Skill category, e.g. "Enhancing Magic", "Healing Magic"
 ---@field action_type string|nil
 ---@field element string|nil
+---@field element_id number|nil Element as res.elements id, e.g. 0 Fire ... 7 Dark
 ---@field prefix string|nil e.g. "/magic", "/jobability", "/weaponskill"
 ---@field tp_cost number|nil
 ---@field target GSSpellTarget

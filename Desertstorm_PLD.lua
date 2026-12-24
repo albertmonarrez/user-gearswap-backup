@@ -4040,7 +4040,7 @@ end)
 --         DAMAGE NOTIFICATIONS          --
 -------------------------------------------
 
-windower.register_event('action', function(act)
+windower.raw_register_event('action', function(act)
 	if not notifications.Damage then return end
 	if act.target_count == 0 then return end
 	local first_target = act.targets[1]

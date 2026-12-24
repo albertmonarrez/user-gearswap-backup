@@ -1,6 +1,7 @@
 ---@diagnostic disable: undefined-global, unused-local
 local inv = require('inventory')
 local weather = require('weather')
+local auto_burst = require('AutoBurst')
 local AutoDefense = require('auto_defense')
 -------------------------------------------------------------------------------------------------------------------
 -- Setup functions for this job.  Generally should not be modified.
@@ -76,7 +77,9 @@ local elemental_ws = {
 	['Red Lotus Blade'] = true,
 	['Burning Blade'] = true,
 	['Seraph Blade'] = true,
-	['Shining Blade'] = true
+	['Shining Blade'] = true,
+	['Sanguine Blade'] = true,
+	['Aeolian Edge'] = true,
 }
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
 function user_setup()
@@ -153,7 +156,7 @@ function init_gear_sets()
 
 	}
 	local burst_set = set_combine(nuke_set, {
-		main = inv.debuchos_saber,
+		main = inv.debubuchos_saber,
 		sub = inv.bunzi_rod,
 		head = inv.ea_hat,
 		neck = inv.sibyl_scarf,
@@ -210,12 +213,13 @@ function init_gear_sets()
 		neck = inv.loricate_torque,
 		body = vitiation_tabard,
 		hands = inv.leyline_gloves,
-		legs = inv.psycloth_legs,
-		feet = inv.nyame_feet,
+		legs = inv.sworn_brais,
+		feet = inv.sworn_sabatons,
 		left_ear = inv.alabaster_earring,
+		right_ear = inv.halasz_earring,
 		waist = inv.platinum_moogle_belt,
 		right_ring = inv.weatherspoon_ring,
-		left_ring = inv.defending_ring,
+		left_ring = inv.murky_ring,
 		back = inv.RDM_DW_Cape,
 	}
 
@@ -226,7 +230,7 @@ function init_gear_sets()
 		head = inv.malignance_chapeau,
 		body = inv.sworn_platemail,
 		hands = inv.malignance_gloves,
-		legs = inv.malignance_tights,
+		legs = inv.sworn_brais,
 		feet = inv.sworn_sabatons,
 		neck = inv.ainia_collar,
 		waist = inv.reiki_yotai,
@@ -243,7 +247,7 @@ function init_gear_sets()
 		head = inv.malignance_chapeau,
 		body = inv.sworn_platemail,
 		hands = inv.malignance_gloves,
-		legs = inv.malignance_tights,
+		legs = inv.sworn_brais,
 		feet = inv.sworn_sabatons,
 		neck = inv.bathy_choker,
 		waist = inv.windbuffet_belt,
@@ -345,7 +349,7 @@ function init_gear_sets()
 		ammo = oshasha_treatise,
 		neck = inv.republican_medal,
 		head = inv.vitiation_chapeau,
-		body = inv.egbesu_frock,
+		body = inv.slate_frock,
 		hands = inv.atrophy_gloves,
 		legs = inv.nyame_legs,
 		feet = inv.lethargy_feet,
@@ -541,9 +545,10 @@ function init_gear_sets()
 		left_ring = inv.defending_ring,
 		back = inv.RDM_ENHANCHING_DURATION_CAPE,
 	}
-	local barstatus_set = set_combine(enhancing_set, { neck = "Sroda necklace", })
 
 	local enhancing_duration = set_combine(enhancing_set, { hands = atrophy_gloves })
+
+	local barstatus_set = set_combine(enhancing_duration, { neck = "Sroda necklace", })
 
 	local enhancing_regen = set_combine(enhancing_duration,
 		{
@@ -636,6 +641,7 @@ function init_gear_sets()
 		right_ring = inv.menelaus_ring,
 		back = inv.oretan_cape,
 	}
+	local gain_spells = set_combine(enhancing_duration, { hands = inv.vitiation_gloves })
 
 	sets.accuracy = accuracy_set
 	sets.high_accuracy = high_accuracy
@@ -708,14 +714,13 @@ function init_gear_sets()
 	sets.midcast.Aquaveil = set_combine(enhancing_set,
 		{ head = inv.amalric_coif, legs = inv.shedir_seraweels, waist = "Emphatikos Rope",
 		})
-
-	sets.midcast['Gain-STR'] = max_enhancing
-	sets.midcast['Gain-DEX'] = max_enhancing
-	sets.midcast['Gain-MND'] = max_enhancing
-	sets.midcast['Gain-VIT'] = max_enhancing
-	sets.midcast['Gain-INT'] = max_enhancing
-	sets.midcast['Gain-AGI'] = max_enhancing
-	sets.midcast['Gain-CHR'] = max_enhancing
+	sets.midcast['Gain-STR'] = gain_spells
+	sets.midcast['Gain-DEX'] = gain_spells
+	sets.midcast['Gain-MND'] = gain_spells
+	sets.midcast['Gain-VIT'] = gain_spells
+	sets.midcast['Gain-INT'] = gain_spells
+	sets.midcast['Gain-AGI'] = gain_spells
+	sets.midcast['Gain-CHR'] = gain_spells
 	sets.midcast['Inundation'] = set_combine(enfeebling_set, treasure_hunter)
 
 	sets.midcast['Enfeebling Magic'] = enfeebling_set
@@ -737,7 +742,7 @@ function init_gear_sets()
 	sets.midcast['Baramnesia'] = barstatus_set
 	sets.midcast['Barpoison'] = barstatus_set
 	sets.midcast['Barparalyze'] = barstatus_set
-	sets.midcast.BarElement = set_combine(enhancing_set, { legs = inv.shedir_seraweels, })
+	sets.midcast.BarElement = set_combine(enhancing_duration, { legs = inv.shedir_seraweels, })
 
 	--- Enfeebles
 	sets.midcast['Dia'] = enfeeble_potency
@@ -781,6 +786,7 @@ function init_gear_sets()
 		body = inv.lethargy_body,
 		legs = inv.lethargy_legs,
 		feet = inv.lethargy_feet,
+		waist = inv.embla_sash,
 		back = inv.RDM_ENHANCHING_DURATION_CAPE,
 	}
 
@@ -869,15 +875,14 @@ end
 -------------------------------------------------------------------------------------------------------------------
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------
+---Swaps the set's Orpheus's Sash for Hachirin-no-Obi when day and weather give more than Orpheus would at this range.
 ---@param spell GSSpell
----@param action any
----@param spellMap any
----@param eventArgs any
-local function equip_obi_matching_weather(spell, action, spellMap, eventArgs)
-	if spell.skill == 'Elemental Magic' and spellMap ~= 'ElementalEnfeeble' then
-		if spell.element == world.weather_element then
-			equip({ waist = "Hachirin-no-Obi" })
-		end
+local function equip_obi_over_orpheus(spell)
+	-- Orpheus's Sash: +15% within 1.93', +1% from 13' out (bg-wiki), taken as linear between.
+	local falloff = math.min(math.max((spell.target.distance - 1.93) / (13 - 1.93), 0), 1)
+	local orpheus_bonus = (15 - 14 * falloff) / 100
+	if weather.day_weather_bonus(spell.element_id) > orpheus_bonus then
+		equip({ waist = inv.hachirin_no_obi })
 	end
 end
 
@@ -897,9 +902,10 @@ function job_post_precast(spell)
 	if elemental_ws[spell.english] then
 		if player.tp > 2800 then
 			equip(friomisi_set)
-		elseif player.tp > 1250 then
+		elseif player.tp > 1350 then
 			equip({ neck = inv.baetyl_pendant })
 		end
+		equip_obi_over_orpheus(spell)
 	end
 end
 
@@ -915,8 +921,13 @@ function job_post_midcast(spell, action, spellMap, eventArgs)
 		end
 	elseif spellMap == 'Cure' and spell.target.type == 'SELF' then
 		equip(sets.midcast.CureSelf)
+	elseif spell.skill == 'Elemental Magic' and spellMap ~= 'ElementalEnfeeble'
+		and state.CastingMode.value == 'Normal' and auto_burst.window_open(spell) then
+		equip(sets.midcast['Elemental Magic'].Burst)
 	end
-	equip_obi_matching_weather(spell, action, spellMap, eventArgs)
+	if spell.skill == 'Elemental Magic' and spellMap ~= 'ElementalEnfeeble' then
+		equip_obi_over_orpheus(spell)
+	end
 end
 
 -------------------------------------------------------------------------------------------------------------------

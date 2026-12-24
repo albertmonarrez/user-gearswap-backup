@@ -1,4 +1,5 @@
 ---@diagnostic disable: undefined-global
+local poquito_gear = require('Poquito_Gear')
 -- Original: Motenten / Modified: Arislan
 -- GearSwap Lua for BRD
 -- Player: Player
@@ -308,7 +309,7 @@ function init_gear_sets()
         back = gear.Null_Shawl,
         waist = gear.Sailfi_Belt,
         legs = gear.Revelation_Brais,
-        feet = gear.Battlecast_gaiters,
+        feet = gear.Revelation_Sabots,
     }
 
     -- Store TP focus
@@ -483,6 +484,11 @@ function init_gear_sets()
         feet = gear.Brioso_Slippers,
     }
 
+    -- Dummies that open the fourth song slot: Daurdabla holds four songs, Miracle Cheer three. No song gear,
+    -- so it has the least time left and the next song overwrites it.
+    sets.midcast["Army's Paeon"] = { range = gear.Daurdabla }
+    sets.midcast["Goblin Gavotte"] = { range = gear.Daurdabla }
+
     -- Song duration (extends base with duration-specific slots)
     sets.midcast.SongDuration = set_combine(sets.midcast.Singing, {
         --head="",
@@ -564,6 +570,7 @@ function init_gear_sets()
 
     -- Lullaby (sleep/enfeeble)
     sets.midcast.Lullaby = set_combine(sets.midcast.Singing, {
+        range = gear.Daurdabla,
         head = gear.Brioso_Roundlet,
         body = gear.Brioso_Just,
         hands = gear.Brioso_Cuffs,
@@ -789,6 +796,13 @@ end
 
 function check_moving()
     -- Movement gear logic can go here
+end
+
+function customize_melee_set(meleeSet)
+    if player.sub_job == 'NIN' or player.sub_job == 'DNC' then
+        meleeSet = set_combine(meleeSet, { waist = poquito_gear.Reiki_Yotai })
+    end
+    return meleeSet
 end
 
 -------------------------------------------------------------------------------------------------------------------

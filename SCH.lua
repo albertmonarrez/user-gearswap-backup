@@ -1,4 +1,5 @@
 local inv = require('inventory')
+local auto_burst = require('AutoBurst')
 
 -------------------------------------------------------------------------------------------------------------------
 -- Setup functions for this job.  Generally should not be modified.
@@ -464,6 +465,10 @@ end
 
 -- Run after the general midcast() is done.
 function job_post_midcast(spell, action, spellMap, eventArgs)
+    if spell.skill == 'Elemental Magic' and spellMap ~= 'ElementalEnfeeble'
+        and state.CastingMode.value == 'Normal' and auto_burst.window_open(spell) then
+        equip(spellMap == 'Helix' and sets.midcast['Helix'].Burst or sets.midcast['Elemental Magic'].Burst)
+    end
     if spell.action_type == 'Magic' then
         apply_grimoire_bonuses(spell, action, spellMap, eventArgs)
     end
@@ -610,7 +615,7 @@ function apply_grimoire_bonuses(spell, action, spellMap)
         end
         if state.Buff.Klimaform and spell.element == world.weather_element then
             equip(sets.buff['Klimaform'])
-            if state.CastingMode.current == 'Burst' then
+            if state.CastingMode.current == 'Burst' or auto_burst.window_open(spell) then
                 equip(klimaform_burst)
                 add_to_chat('equiping static earring')
             end

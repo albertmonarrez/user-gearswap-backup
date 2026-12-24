@@ -285,10 +285,17 @@ function init_gear_sets()
     sets.precast.FoldDoubleBust = { hands = inv.lanun_hands }
 
     sets.precast.Waltz = {
+        head = inv.null_mask,
         body = inv.passion_jacket,
         ring1 = inv.asklepian_ring,
+        ring2 = inv.murky_ring,
+        hands = inv.nyame_hands,
         legs = inv.desultor_tassets,
         waist = inv.gishdubar_sash,
+        feet = inv.rawhide_boots_waltz,
+        back = inv.COR_Waltz_Cape,
+        ear1 = inv.alabaster_earring,
+        ear2 = inv.odnowa_earring,
     }
 
     sets.precast.Waltz['Healing Waltz'] = {}

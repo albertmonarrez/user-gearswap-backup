@@ -22,6 +22,7 @@ return {
     Divinator               = "Divinator",
     Divinator_II            = "Divinator II",
     Aurgelmir_Orb           = "Aurgelmir Orb",
+    Daurdabla               = "Daurdabla",
 
     -- Sub
     Kali                    = { name = "Kali", augments = { 'Mag. Acc.+15', 'String instrument skill +10', 'Wind instrument skill +10', } },
@@ -53,7 +54,13 @@ return {
     Yagyu_Shortblade        = "Yagyu Shortblade",
     Misanthropy             = "Misanthropy",
     Habile_Mazrak           = "Habile Mazrak",
-    Machaera                = "Machaera",
+    Machaera                = { name = "Machaera +2", augments = { 'TP Bonus +1000', } },
+    Ethereal_Tachi          = "Ethereal Tachi",
+    Ethereal_Dagger         = "Ethereal Dagger",
+    Lamia_Staff             = "Lamia Staff",
+    Debahocho               = "Debahocho",
+    Sangoma                 = "Sangoma",
+    Fusetto                 = { name = "Fusetto +2", augments = { 'TP Bonus +1000', } },
 
     -- Head
     Fili_Calot              = "Fili Calot +2",
@@ -80,7 +87,8 @@ return {
     GMoogle_Masque          = "G. Moogle Masque",
     Null_Masque             = "Null Masque",
     Nahtirah_Hat            = "Nahtirah Hat",
-    Nyame_Helm              = "Nyame Helm",
+    Rayless_Visor           = "Rayless Visor",
+    Nyame_Helm              = { name = "Nyame Helm", augments = { 'Path: B', } },
 
     -- Neck
     Moonbow_Whistle         = "Mnbw. Whistle +1",
@@ -97,6 +105,7 @@ return {
     Unmoving_Collar         = "Unmoving Collar",
     Dls_Torque              = { name = "Dls. Torque +1", augments = { 'Path: A', } },
     Carnal_Torque           = "Carnal Torque",
+    Nodens_Gorget           = "Nodens Gorget",
 
     -- Ear
     Raising_Earring         = "Raising Earring",
@@ -120,6 +129,7 @@ return {
     Kuwunga_Earring         = "Kuwunga Earring",
     Malignance_Earring      = "Malignance Earring",
     Leth_Earring            = { name = "Lethargy Earring", augments = { 'System: 1 ID: 1676 Val: 0', 'Accuracy+6', 'Mag. Acc.+6', } },
+    Chev_Earring            = { name = "Chev. Earring +1", augments = { 'System: 1 ID: 1676 Val: 0', 'Accuracy+11', 'Mag. Acc.+11', 'Damage taken-3%', } },
 
     -- Body
     Fili_Hongreline         = "Fili Hongreline +3",
@@ -149,6 +159,7 @@ return {
     Malignance_Tabard       = "Malignance Tabard",
     Botulus_Suit            = "Botulus Suit",
     Nyame_Mail              = "Nyame Mail",
+    Slate_Frock             = "Slate Frock",
 
     -- Hands
     Fili_Manchettes         = "Fili Manchettes +2",
@@ -171,7 +182,7 @@ return {
     Leth_Gantherots         = "Leth. Gantherots +1",
     merlinic_hands_treasure = { name = "Merlinic Dastanas", augments = { 'Pet: DEX+5', 'Rng.Acc.+30', '"Treasure Hunter"+1', } },
     Chironic_Gloves         = "Chironic Gloves",
-    Nyame_Gauntlets         = "Nyame Gauntlets",
+    Nyame_Gauntlets         = { name = "Nyame Gauntlets", augments = { 'Path: B', } },
 
     -- Rings
     Dim_Ring_Dem            = "Dim. Ring (Dem)",
@@ -196,9 +207,10 @@ return {
     Hoxne_Ring              = "Hoxne Ring",
     Epaminondass_Ring       = "Epaminondas's Ring",
     Metamor_Ring            = { name = "Metamor. Ring +1", augments = { 'Path: A', } },
+    Hetairoi_Ring           = "Hetairoi Ring",
 
     -- Back
-    Intarabus_Cape_DT       = { name = "Intarabus's Cape", augments = { 'HP+30', 'Eva.+10 /Mag. Eva.+10', '"Cure" potency +10%', 'Phys. dmg. taken-2%', } },
+    Intarabus_Cape_DT       = { name = "Intarabus's Cape", augments = { 'HP+30', 'Eva.+10 /Mag. Eva.+10', '"Cure" potency +10%', 'Phys. dmg. taken-10%', } },
     Intarabus_Cape_FC       = { name = "Intarabus's Cape", augments = { '"Fast Cast"+10', } },
     Intarabus_Cape_WS       = { name = "Intarabus's Cape", augments = { 'STR+20', 'Accuracy+20 Attack+20', 'STR+10', 'Weapon skill damage +10%', } },
     Nexus_Cape              = "Nexus Cape",
@@ -217,6 +229,8 @@ return {
     Sailfi_Belt             = { name = "Sailfi Belt +1", augments = { 'Path: A', } },
     Harfners_Sash           = "Harfner's Sash",
     Isa_Belt                = "Isa Belt",
+    Siegel_Sash             = "Siegel Sash",
+    Aqua_Belt               = "Aqua Belt",
 
     -- Legs
     Malignance_Tights       = "Malignance Tights",
@@ -240,6 +254,7 @@ return {
     Atro_Tights             = "Atro. Tights +4",
     Assassins_Culottes      = "Assassin's Culottes",
     Nyame_Flanchard         = { name = "Nyame Flanchard", augments = { 'Path: B', } },
+    Hiza_Hizayoroi          = "Hiza. Hizayoroi +2",
 
     -- Feet
     Malignance_Boots        = "Malignance Boots",
@@ -258,7 +273,8 @@ return {
     Battlecast_gaiters      = "Battlecast Gaiters",
     Jhakri_Pigaches         = "Jhakri Pigaches +2",
     Atro_Boots              = "Atro. Boots +4",
-    Nyame_Sollerets         = "Nyame Sollerets",
+    Nyame_Sollerets         = { name = "Nyame Sollerets", augments = { 'Path: B', } },
+    Revelation_Sabots       = "Revelation Sab.",
 
     -- Weapons
     Lembing                 = "Lembing",

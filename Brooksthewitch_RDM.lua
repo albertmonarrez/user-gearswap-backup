@@ -1,4 +1,5 @@
 ---@diagnostic disable: undefined-global
+local auto_burst = require('AutoBurst')
 -- Original: Motenten / Modified: Arislan
 -- GearSwap Lua for RDM
 -- Player: Brooksthewitch
@@ -39,14 +40,14 @@ function user_setup()
 
     state.WeaponLock = M(false, 'Weapon Lock')
 
-    send_command('bind +f9 gs c toggle MagicBurst')
+    send_command('bind ~f9 gs c toggle MagicBurst')
 
-    set_macro_page(1, 1)
+    set_macro_page(1, 2)
     set_lockstyle()
 end
 
 function user_unload()
-    send_command('unbind +f9')
+    send_command('unbind ~f9')
 end
 
 function init_gear_sets()
@@ -142,7 +143,7 @@ function init_gear_sets()
         back = gear.Sucellos_Cape_STR,
         waist = gear.Embla_Sash,
         legs = gear.Atro_Tights,
-        --feet="",
+        feet = gear.Leth_Houseaux,
     }
 
     sets.midcast.EnhancingDuration  = sets.midcast['Enhancing Magic']
@@ -180,7 +181,7 @@ function init_gear_sets()
     ------------------------------------------------------------------------------------------------
 
     -- Enfeebling Magic (base)
-    sets.midcast['Enfeebling Magic'] = {
+    sets.midcast['Enfeebling Magic']          = {
         --main="",
         --sub="",
         --range="",
@@ -190,10 +191,10 @@ function init_gear_sets()
         ear1 = gear.Alabaster_Earring,
         ear2 = gear.Snotra_Earring,
         body = gear.Atrophy_Tabard,
-        hands = gear.Atro_Gloves,
+        hands = gear.Leth_Gantherots,
         ring1 = gear.Metamor_Ring,
         ring2 = gear.Kishar_Ring,
-        back = gear.Sucellos_Cape_STR,
+        back = gear.Sucellos_Cape_MND,
         waist = gear.Null_Belt,
         legs = gear.Atro_Tights,
         feet = gear.Atro_Boots,
@@ -202,8 +203,20 @@ function init_gear_sets()
     -- Enfeebling with Saboteur active (no Saboteur-specific piece owned)
     sets.midcast['Enfeebling Magic'].Saboteur = set_combine(sets.midcast['Enfeebling Magic'], {})
 
+    -- Max magic accuracy for spells that need to land more than they need potency. Armor only, so TP stays.
+    local max_enfeebling_acc                  = set_combine(sets.midcast['Enfeebling Magic'], {
+        head = gear.Atro_Chapeau,
+        neck = gear.Null_Loop,
+    })
+    sets.midcast['Distract']                  = max_enfeebling_acc
+    sets.midcast['Distract II']               = max_enfeebling_acc
+    sets.midcast['Distract III']              = max_enfeebling_acc
+    sets.midcast['Frazzle']                   = max_enfeebling_acc
+    sets.midcast['Frazzle II']                = max_enfeebling_acc
+    sets.midcast['Frazzle III']               = max_enfeebling_acc
+
     -- Inundation (Treasure Hunter) - no Hoxne Ring owned, so ring2 stays as-is
-    sets.midcast['Inundation'] = set_combine(sets.midcast['Enfeebling Magic'], {
+    sets.midcast['Inundation']                = set_combine(sets.midcast['Enfeebling Magic'], {
         hands = gear.Merl_Dastanas_TH,
         waist = gear.Chaac_Belt,
         feet = gear.Merl_Crackows_TH,
@@ -258,16 +271,16 @@ function init_gear_sets()
         --sub="",
         --range="",
         --ammo="",
-        -- head = gear.Merl_Hood_FC,
+        head = gear.Nyame_Helm,
         neck = gear.Loricate_torque,
         ear1 = gear.Alabaster_Earring,
-        --ear2="",
-        body = gear.Vanya_Robe,
+        ear2 = gear.Sanare_Earring,
+        body = gear.Nyame_Mail,
         hands = gear.Vanya_Cuffs,
         ring1 = gear.Murky_Ring,
-        --ring2="",
+        ring2 = gear.Lebeche_Ring,
         back = gear.Solemnity_Cape,
-        --waist="",
+        waist = gear.Null_Belt,
         legs = gear.Atro_Tights,
         feet = gear.Vanya_Clogs,
     }
@@ -306,19 +319,20 @@ function init_gear_sets()
         --main="",
         -- sub = gear.Genmei_Shield,
         --range="",
-        --ammo="",
+        ammo = gear.Coiste_Bodhar,
         head = gear.Viti_Chapeau,
         neck = gear.Loricate_torque,
         ear1 = gear.Alabaster_Earring,
         ear2 = gear.Malignance_Earring,
         body = gear.Atrophy_Tabard,
-        hands = gear.Malignance_Gloves,
+        hands = gear.Leth_Gantherots,
         ring1 = gear.Murky_Ring,
         ring2 = gear.Shneddick_Ring,
         back = gear.Solemnity_Cape,
         waist = gear.Null_Belt,
-        legs = gear.Malignance_Tights,
-        feet = gear.Malignance_Boots,
+        legs = gear.Nyame_Flanchard,
+        feet = gear.Nyame_Sollerets,
+
     }
 
     -- Idle DT
@@ -372,11 +386,12 @@ function init_gear_sets()
 
     -- Default WS (generic physical set - fallback for anything not defined below)
     sets.precast.WS = {
+        ammo = gear.Coiste_Bodhar,
         head = gear.Viti_Chapeau,
         neck = gear.Dls_Torque,
         ear1 = gear.Ishvara_Earring,
         ear2 = gear.Moonshade_Earring,
-        body = gear.Egbesu_Frock,
+        body = gear.Slate_Frock,
         hands = gear.Atro_Gloves,
         --ring1="",
         ring2 = gear.Epaminondass_Ring,
@@ -427,13 +442,13 @@ function job_precast(spell, action, spellMap, eventArgs)
     end
 end
 
--- Magian trial weapons: their trials count weapon skills on mobs that should live through as many as they can.
--- Trial 1961 only counts weapon skills that kill.
+-- Magian trials that count weapon skills used: the mob should live through as many as it can. The rest keep the
+-- full hit - 1961 and 1907 count weapon skill kills, 2361 and 2305 weapon skills dealing 400+.
+local WEAK_WS_TRIALS = S { 1241, 1242, 1243, 1244, 1133, 1134, 1135, 1136 }
 local function weak_ws()
-    if not S { 'Machaera', 'Machaera +1' }:contains(player.equipment.main) then return false end
     local equipment = windower.ffxi.get_items().equipment
     local ok, data = pcall(gearswap.extdata.decode, windower.ffxi.get_items(equipment.main_bag, equipment.main))
-    return not (ok and data.trial_number == 1961)
+    return ok and WEAK_WS_TRIALS:contains(data.trial_number)
 end
 
 function job_post_precast(spell, action, spellMap, eventArgs)
@@ -443,10 +458,10 @@ function job_post_precast(spell, action, spellMap, eventArgs)
 end
 
 function job_midcast(spell, action, spellMap, eventArgs)
-    if spell.skill == 'Enfeebling Magic' and state.Buff['Saboteur'] then
+    if spell.skill == 'Enfeebling Magic' and state.Buff['Saboteur'] and not sets.midcast[spell.english] then
         equip(sets.midcast['Enfeebling Magic'].Saboteur)
         eventArgs.handled = true
-    elseif spell.skill == 'Elemental Magic' and state.MagicBurst.value then
+    elseif spell.skill == 'Elemental Magic' and (state.MagicBurst.value or auto_burst.window_open(spell)) then
         equip(sets.midcast['Elemental Magic'].MB)
         eventArgs.handled = true
     end
@@ -543,7 +558,7 @@ function job_self_command(cmdParams, eventArgs)
         eventArgs.handled = true
     elseif cmdParams[1] == 'naegling' then
         local gear = require('Brooksthewitch_Gear')
-        equip({ main = gear.Kaja_Sword, sub = gear.Levante_Dagger })
+        equip({ main = gear.Kaja_Sword, sub = gear.Machaera })
         state.OffenseMode:set('Normal')
         add_to_chat(122, 'Offense Mode: ' .. state.OffenseMode.value)
         send_command('wait 0.3; gs c update')

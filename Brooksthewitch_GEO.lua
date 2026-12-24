@@ -1,4 +1,5 @@
 local socket = require('socket')
+local auto_burst = require('AutoBurst')
 ---@diagnostic disable: undefined-global
 -- Original: Motenten / Modified: Arislan
 -- GearSwap Lua for GEO
@@ -26,7 +27,7 @@ function job_setup()
     -- no_swap_gear = S { "Warp Ring", "Dim. Ring (Dem)", "Dim. Ring (Holla)", "Dim. Ring (Mea)",
     --     "Trizek Ring", "Echad Ring", "Facility Ring", "Capacity Ring" }
 
-    no_swap_gear = S {}
+    no_swap_gear = S { "Jubilee Ring" }
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -50,7 +51,7 @@ function user_setup()
     -- Additional local binds
     -- include('Global-Binds.lua') -- OK to remove this line
 
-    send_command('bind +f9 gs c toggle MagicBurst')
+    send_command('bind ~f9 gs c toggle MagicBurst')
 
     -- Default macro book/set
     set_macro_page(1, 1)
@@ -59,7 +60,7 @@ end
 
 function user_unload()
     -- Unbind keys here if needed
-    send_command('unbind +f9')
+    send_command('unbind ~f9')
 end
 
 -- Define sets and vars used by this job file.
@@ -90,7 +91,7 @@ function init_gear_sets()
         ear2 = gear.Loquac_Earring,
         body = gear.Merl_Jubbah_FC,
         hands = gear.Agwus_Gages,
-        --ring1="",
+        ring1 = gear.Kishar_Ring,
         --ring2="",
         waist = gear.Embla_Sash,
         back = gear.Nantosuelta_Cape_FC,
@@ -326,6 +327,28 @@ function init_gear_sets()
         --legs="",
         --feet="",
     }
+    sets.midcast['Drain'] = {
+        --main="",
+        -- sub = gear.Ammurapi_Shield,
+        --range="",
+        --ammo="",
+        head = gear.Bagua_Galero,
+        neck = gear.Erra_Pendant,
+        ear1 = gear.Alabaster_Earring,
+        --ear2="",
+        body = gear.Geomancy_Tunic,
+        --hands="",
+        ring1 = gear.Murky_Ring,
+        ring2 = gear.Evanescence_Ring,
+        --back="",
+        waist = gear.Fucho_no_Obi,
+        legs = gear.Azimuth_Tights,
+        feet = gear.Agwus_Pigaches,
+    }
+    sets.midcast['Aspir'] = sets.midcast['Drain']
+    sets.midcast['Aspir II'] = sets.midcast['Drain']
+    sets.midcast['Aspir III'] = sets.midcast['Drain']
+
     -- Enhancing duration
     sets.midcast.EnhancingDuration = {
         --main="",
@@ -389,7 +412,22 @@ function init_gear_sets()
         --legs="",
         --feet="",
     })
-
+    sets.midcast['Enfeebling Magic'] = {
+        --range="",
+        --ammo="",
+        head = gear.Azimuth_Hood,
+        neck = gear.Null_Loop,
+        ear1 = gear.Alabaster_Earring,
+        ear2 = gear.Malignance_Earring,
+        body = gear.Azimuth_Coat,
+        hands = gear.Azimuth_Gloves,
+        ring1 = gear.Metamor_Ring,
+        ring2 = gear.Kishar_Ring,
+        back = gear.Nantosuelta_Cape_MAB,
+        waist = gear.Null_Belt,
+        legs = gear.Azimuth_Tights,
+        feet = gear.Intrep_Sabots,
+    }
 
     ------------------------------------------------------------------------------------------------
     ---------------------------------------- Healing Sets ------------------------------------------
@@ -404,13 +442,13 @@ function init_gear_sets()
         head = gear.Azimuth_Hood,
         neck = gear.Reti_Pendant,
         ear1 = gear.Alabaster_Earring,
-        --ear2="",
+        ear2 = gear.Sanare_Earring,
         body = gear.Vanya_Robe,
         hands = gear.Vanya_Cuffs,
         ring1 = gear.Murky_Ring,
         ring2 = gear.Lebeche_Ring,
         back = gear.Solemnity_Cape,
-        --waist="",
+        waist = gear.Null_Belt,
         legs = gear.Vanya_Slops,
         feet = gear.Vanya_Clogs,
     }
@@ -688,18 +726,18 @@ function init_gear_sets()
 
     -- Default WS set
     sets.precast.WS = {
-        --head="",
-        --neck="",
+        head = gear.Nyame_Helm,
+        neck = gear.Mizu_Kubikazari,
         ear1 = gear.Moonshade_Earring,
         ear2 = gear.Ishvara_Earring,
-        --body="",
+        body = gear.Egbesu_Frock,
         hands = gear.Jhakri_Cuffs,
         ring1 = gear.Metamor_Ring,
         ring2 = gear.Epaminondass_Ring,
         back = gear.Alabaster_Mantle,
-        --waist="",
+        waist = gear.Acuity_Belt,
         legs = gear.Nyame_Flanchard,
-        --feet="",
+        feet = gear.Nyame_Sollerets,
     }
 
     -- Black Halo: Physical (STR:30%, MND:70%)
@@ -779,7 +817,7 @@ function job_midcast(spell, action, spellMap, eventArgs)
     elseif spell.english:startswith('Geo-') then
         equip(sets.midcast.Geo)
         eventArgs.handled = true
-    elseif spell.skill == 'Elemental Magic' and state.MagicBurst.value then
+    elseif spell.skill == 'Elemental Magic' and (state.MagicBurst.value or auto_burst.window_open(spell)) then
         equip(sets.midcast['Elemental Magic'].MB)
         eventArgs.handled = true
     end

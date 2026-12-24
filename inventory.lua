@@ -168,6 +168,7 @@ local equipment = {
     sworn_platemail              = "Sworn Platemail",
     egbesu_frock                 = "Egbesu Frock",
     ruwa_breastplate             = "Ruwa Breastplate",
+    slate_frock                  = "Slate Frock",
 
     --hands
     leyline_gloves               = { name = "Leyline Gloves", augments = { 'Accuracy+15', 'Mag. Acc.+15', '"Mag.Atk.Bns."+15', '"Fast Cast"+3', } },
@@ -370,6 +371,7 @@ local equipment = {
     COR_TP_Cape                  = { name = "Camulus's Mantle", augments = { 'AGI+20', 'Rng.Acc.+20 Rng.Atk.+20', 'Rng.Acc.+10', '"Store TP"+10', } },
     COR_WS1_Cape                 = { name = "Camulus's Mantle", augments = { 'AGI+20', 'Mag. Acc+20 /Mag. Dmg.+20', 'AGI+10', 'Weapon skill damage +10%', } },
     COR_WS2_Cape                 = { name = "Camulus's Mantle", augments = { 'STR+20', 'Accuracy+20 Attack+20', 'STR+10', 'Weapon skill damage +10%', } },
+    COR_Waltz_Cape               = { name = "Camulus's Mantle", augments = { 'CHR+20', 'CHR+10', '"Waltz" potency +10%', 'Phys. dmg. taken-10%', } },
     THF_TP_Cape                  = { name = "Toutatis's Cape", augments = { 'DEX+20', 'Accuracy+20 Attack+20', '"Store TP"+10', } },
     THF_WS_crit_cape             = { name = "Toutatis's Cape", augments = { 'DEX+20', 'Accuracy+20 Attack+20', 'Crit.hit rate+10', } },
     RDM_DW_Cape                  = { name = "Sucellos's Cape", augments = { 'DEX+20', 'Accuracy+20 Attack+20', 'DEX+10', '"Dual Wield"+10', 'Phys. dmg. taken-10%', } },
@@ -386,6 +388,8 @@ local equipment = {
     BLU_CRIT_WS_CAPE             = { name = "Rosmerta's Cape", augments = { 'DEX+20', 'Accuracy+20 Attack+20', 'DEX+10', 'Crit.hit rate+10', } },
     BLU_CURE_CAPE                = { name = "Rosmerta's Cape", augments = { 'MND+20', '"Cure" potency +10%', 'Phys. dmg. taken-10%', } },
     BLU_SKILL_CAPE               = { name = "Cornflower Cape", augments = { 'MP+24', 'DEX+3', 'Accuracy+3', 'Blue Magic skill +10', } },
+    BLU_FC_CAPE                  = { name = "Rosmerta's Cape", augments = { '"Fast Cast"+10', } },
+
     toro_cape                    = "Toro Cape",
     NIN_WSD_Cape                 = { name = "Andartia's Mantle", augments = { 'AGI+20', 'Accuracy+20 Attack+20', 'Weapon skill damage +10%', } },
     null_shawl                   = "Null Shawl",

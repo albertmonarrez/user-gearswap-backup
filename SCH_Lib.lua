@@ -1,3 +1,4 @@
+local auto_burst = require('AutoBurst')
 -------------------------------------------------------------------------------------------------------------------
 -- Spell mappings allow defining a general category or description that each of sets of related
 -- spells all fall under.
@@ -873,7 +874,7 @@ function midcast(spell)
         equip(sets.midcast.MndEnfeebling)
     elseif spell.type == 'BlackMagic' then
         -- print('check black magic', mBurst.value)
-        if mBurst.value == true then
+        if mBurst.value == true or (spell.skill == 'Elemental Magic' and auto_burst.window_open(spell)) then
             equip(sets.midcast.MB[nukeModes.current])
         else
             equip(sets.midcast.nuking[nukeModes.current])
